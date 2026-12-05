@@ -1,0 +1,42 @@
+/node_modules
+/public/build
+/public/hot
+/storage/*.key
+/vendor
+
+
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
+/.fleet
+/.idea
+/.vscode
+
+# Entorno / secretos
+.env
+.env.*
+!.env.example
+
+# Herramientas de IA / agentes
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursorrules
+.cursor/
+.claude/
+.opencode/
+.aider*
+.continue/
+.windsurf/
+.codeium/
+.github/copilot-instructions.md
+/.ai/
+/memory/
+/skills/
+/plans/
+
+# Copia anidada del proyecto
+/piterflix-main/
