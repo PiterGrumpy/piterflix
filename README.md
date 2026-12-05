@@ -3,14 +3,60 @@
 
 Página web de visualización de productos audiovisuales en streaming.
 
+## Stack
+
+- Laravel 9 sobre PHP 8.2, vistas Blade y Bootstrap 5.
+- Docker Compose (Sail): MySQL 8.4, Redis 8, Meilisearch 1.59, Mailpit 1.34, Selenium 4.54 y phpMyAdmin 5.2.
+
+## Puesta en marcha con Docker
+
+Requisitos: Docker + Docker Compose, Composer y acceso a red (los seeders consultan TMDB).
+
+1. Instala las dependencias PHP:
+   ```bash
+   composer install
+   ```
+2. Crea el `.env` a partir de `.env.example` si aún no existe y genera la clave:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Para usar Sail, ajusta `DB_HOST=mysql`, `DB_USERNAME=sail` y `MAIL_HOST=mailpit` en el `.env`.
+3. Construye y levanta los contenedores:
+   ```bash
+   docker compose up -d --build
+   ```
+4. Migra y carga los datos de ejemplo:
+   ```bash
+   docker compose exec laravel.test php artisan migrate --seed
+   ```
+5. Compila el frontend (Vite):
+   ```bash
+   docker compose exec laravel.test npm install
+   docker compose exec laravel.test npm run build
+   ```
+
+Servicios:
+
+| Servicio | URL |
+| --- | --- |
+| Aplicación | http://localhost |
+| phpMyAdmin | http://localhost:8080 |
+| Mailpit (correo) | http://localhost:8025 |
+| Meilisearch | http://localhost:7700 |
+| MySQL | localhost:3306 |
+| Redis | localhost:6379 |
+
+Para desarrollo con recarga en caliente: `docker compose exec laravel.test npm run dev`.
+
 <br/>
 
-## Arrancar la página
+## Cuentas y datos de ejemplo
 
 email: admin@admin.com  
 password: password
 
-Una vez que ejecutemos las migrations y los seeders se cargarán la base de datos con todo el contenido necesario. La mayor parte de ese contenido es contenido real extraído de una API, otro contenido como la asignación de productoras, directores o intérpretes se realiza de manera aleatoria para ejemplificar el funcionamiento de la página.
+Una vez que ejecutemos las migrations y los seeders se cargará la base de datos con todo el contenido necesario. La mayor parte de ese contenido es contenido real extraído de una API, otro contenido como la asignación de productoras, directores o intérpretes se realiza de manera aleatoria para ejemplificar el funcionamiento de la página.
 
 **Administrador**
 Los seeders crearán un total de 6 cuentas. Cada una de estas cuentas tiene un email y una contraseña para acceder a la base de datos.
@@ -19,7 +65,7 @@ Los seeders crearán un total de 6 cuentas. Cada una de estas cuentas tiene un e
 * Las cuentas son las que están o no autenticadas. Cada cuenta puede tener más de un usuario. Los seeders crearán un total de 19 usuarios, 3 para cada cuenta más un usuario extra para la primera cuenta que se diferenciará del resto de usuarios porque tendrá asignado el rol de Admin.
 * Al logearse automáticamente se guardará el primer usuario de la cuenta en sesión como "_current_user_". Al logearnos la página nos llevará a una vista en la que deberemos elegir con qué usuario de esa cuenta queremos entrar y en ese momento se reasignará el "_current_user_" por aquel que hayamos elegido.
 * Para acceder como administrador deberemos acceder con el correo "_admin@admin.com_" y la contraseña _password_. En ese momento el usuario Administrador ya será el "_current_user_" de la sesión actual pero si elegimos otro usuario dentro de la misma cuenta, dejaremos de ser un usuario administrado.
-* Una vez que accedemos y elegimos usuario nos llevará a nuestra vista de perfil de usuario donde podremos cambiar algunos datos del usuario como el avator o el nombre.
+* Una vez que accedemos y elegimos usuario nos llevará a nuestra vista de perfil de usuario donde podremos cambiar algunos datos del usuario como el avatar o el nombre.
 * Una vez hayamos accedido con nuestra cuenta autenticada veremos en la parte superior derecha de la pantalla que se ha generado un desplegable donde antes estaban los botones de "entrar" y "suscribirse".
 
 ## Mi cuenta
@@ -38,9 +84,9 @@ En la vista de suscripción veremos un formulario que validará:
  * Que el email que se intenta registrar no esté en uso  
  * Que estén todos los campos rellenados
 
- El formulario también nos ará elegir entre un plan básico y otro prémium.
+ El formulario también nos hará elegir entre un plan básico y otro prémium.
 
- Acto seguido no llevará a otro formulario que nos pedirá los datos de pago. Estos pueden ser con una tarjeta de crédito, con paypal o con un cupón de suscripción. En la base de datos se registrará en numero de cuenta si ese ha sido el método de pago elegido.
+ Acto seguido nos llevará a otro formulario que nos pedirá los datos de pago. Estos pueden ser con una tarjeta de crédito, con paypal o con un cupón de suscripción. En la base de datos se registrará en numero de cuenta si ese ha sido el método de pago elegido.
 
  Con los datos recogidos en estos dos formularios se creará:
 
@@ -52,8 +98,8 @@ En la vista de suscripción veremos un formulario que validará:
 * **Principal:** muestra una selección aleatoria de medias, tanto películas como series dividida por géneros.
 * **Películas:** muestra todas las medias de la base de datos que tiene como tipo "película".
 * **Series:** muestra todas las medias de la base de datos que tiene como tipo "serie".
-* **Recomendados:** muestra una lista de un máximo de 10 películas que las extrae haciendo una selección de las medias con aquellos géneros que más se repiten en la base de datos para ese usuario ("current_user"). Para hacer la selección tiene en cuenta las descargas del usuario, las reproducciones y los favoritos. Selecciona los 3 generos que más se repiten y muestra en la vista aquellas medias de esos géneros que el usuario todavía no tiene entre sus descargas, reproducciones ni favoritos. En caso de que la vista esté totalmente vacía (usuarios recientes o poco activos), se genera una vista aleatoria de 10 medias.
-* **Novedades:** muestra las últimas medias incluídas en la base de datos.
+* **Recomendados:** muestra una lista de un máximo de 10 películas que las extrae haciendo una selección de las medias con aquellos géneros que más se repiten en la base de datos para ese usuario ("current_user"). Para hacer la selección tiene en cuenta las descargas del usuario, las reproducciones y los favoritos. Selecciona los 3 géneros que más se repiten y muestra en la vista aquellas medias de esos géneros que el usuario todavía no tiene entre sus descargas, reproducciones ni favoritos. En caso de que la vista esté totalmente vacía (usuarios recientes o poco activos), se genera una vista aleatoria de 10 medias.
+* **Novedades:** muestra las últimas medias incluidas en la base de datos.
 * **Próximamente:** muestra las medias cuya fecha de lanzamiento es más reciente incluso cuando aún no se haya alcanzado esa fecha. De esta manera si hay películas que están por salir al mercado pero que se encuentran en la base de datos las mostrará las primeras.
 
 ## Wireframes

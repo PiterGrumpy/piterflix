@@ -1,6 +1,13 @@
 
 # 1. Clone de Netflix
 
+> **Nota (2026):** documento histórico del diseño conceptual original. El esquema
+> real y vigente está definido en `database/migrations` y en los modelos de
+> `app/Models` (por ejemplo, `medias`, `temporadas`, `capitulos`, `cuentas` y
+> `usuarios`). Este documento conserva nombres antiguos como
+> `producto_audiovisual`, `actor` o `users` y no debe tomarse como referencia
+> para implementar cambios.
+
 Diseño de la base de datos de Piterflix. Una página web de estilo Netflix
 
 
