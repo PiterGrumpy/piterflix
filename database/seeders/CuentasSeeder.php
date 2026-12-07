@@ -20,9 +20,7 @@ class CuentasSeeder extends Seeder
     {
         $admin = Cuenta::create([
             'email' => 'admin@admin.com',
-            'plan' => 'vip',
             'estado' => true,
-            'datos_de_pago' => 'No requeridos',
             'password' => Hash::make('password'),
         ]);
         Usuario::create([

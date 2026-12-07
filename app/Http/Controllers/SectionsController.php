@@ -1,31 +1,41 @@
 <?php
 
 namespace App\Http\Controllers;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\View\View;
 use App\Models\Usuario;
 use App\Models\Media;
 
 class SectionsController extends Controller {
-    
+
+    private const POR_PAGINA = 18;
+
     public function cargarPeliculas() {
-        $medias = Media::peliculas()->get();
+        $medias = Media::peliculas()
+            ->with('generos')
+            ->orderBy('titulo')
+            ->paginate(self::POR_PAGINA);
         return view('pages.sections', ['section' => 'pelicula', 'medias' => $medias]);
     }
 
     public function cargarSeries() {
-        $medias = Media::series()->get();
+        $medias = Media::series()
+            ->with('generos')
+            ->orderBy('titulo')
+            ->paginate(self::POR_PAGINA);
         return view('pages.sections', ['section' => 'serie', 'medias' => $medias]);
     }
    
     public function cargarNovedades() {
-        $medias = Media::latest()->take(10)->get();
+        $medias = Media::with('generos')
+            ->latest()
+            ->paginate(self::POR_PAGINA);
         return view('pages.sections', ['section' => 'novedades', 'medias' => $medias]);
     }
 
     public function cargarProximamente() {
-        $medias = Media::orderBy('anoEstreno', 'desc')->take(10)->get();
+        $medias = Media::with('generos')
+            ->orderByDesc('anoEstreno')
+            ->paginate(self::POR_PAGINA);
         return view('pages.sections', ['section' => 'proximamente', 'medias' => $medias]);
      }
 
@@ -50,15 +60,15 @@ class SectionsController extends Controller {
                 });
             });            
             $generos = $generos->sortByDesc('count')->pluck('nombre')->take(3);
-            $medias = Media::whereHas('generos', function ($query) use ($generos) {
+            $medias = Media::with('generos')->whereHas('generos', function ($query) use ($generos) {
                 $query->whereIn('generos.nombre', $generos);
            })->whereNotIn('id', $favoritas->pluck('id'))->whereNotIn('id', $descargadas->pluck('id'))->orderBy('created_at', 'desc')->take(10)->get();
            
        } else {
-            $medias = Media::inRandomOrder()->take(10)->get();
+            $medias = Media::with('generos')->inRandomOrder()->take(10)->get();
        }
        if(count($medias) == 0){
-            $medias = Media::inRandomOrder()->take(10)->get();
+            $medias = Media::with('generos')->inRandomOrder()->take(10)->get();
        }
         return view('pages.sections', ['section' => 'recomendados', 'medias' => $medias]);
     }

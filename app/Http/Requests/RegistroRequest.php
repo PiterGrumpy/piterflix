@@ -25,10 +25,9 @@ class RegistroRequest extends FormRequest
     public function rules()
     {
         return [
-            'user_name' => ['required', 'max:15', 'regex:/^[a-zA-Z0-9]+$/'],
+            'nombre' => ['required', 'max:15', 'regex:/^[a-zA-Z0-9]+$/'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.Cuenta::class],
             'password' => ['required', 'regex:/^(?=.*[a-z])(?=.*\d).{6,}$/', 'confirmed'],
-            'user_birth' => 'required|date|before:-18 years',
         ];
     }
 }

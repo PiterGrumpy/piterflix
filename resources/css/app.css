@@ -316,6 +316,322 @@ main {
 }
 
 /* ==========================================================================
+   SECCIONES / CATÁLOGO
+   ========================================================================== */
+
+.section-page {
+    padding: 7.5rem 0 4rem;
+}
+
+.section-hero {
+    position: relative;
+    max-width: 760px;
+    margin: 0 0 2.5rem;
+    padding: 0 0 0 1.25rem;
+    border-left: 4px solid var(--pf-green);
+}
+
+.section-hero::before {
+    content: "";
+    position: absolute;
+    top: -2rem;
+    left: -6rem;
+    width: 22rem;
+    height: 12rem;
+    background: radial-gradient(circle, rgba(var(--pf-green-rgb), 0.12), transparent 68%);
+    pointer-events: none;
+}
+
+.section-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.65rem;
+    color: var(--pf-green);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.section-title {
+    position: relative;
+    margin: 0 0 0.65rem;
+    color: #ffffff;
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+}
+
+.section-description {
+    position: relative;
+    max-width: 620px;
+    margin: 0;
+    color: var(--pf-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.section-count {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 1.1rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid rgba(var(--pf-green-rgb), 0.35);
+    border-radius: 999px;
+    background: rgba(var(--pf-green-rgb), 0.08);
+    color: var(--pf-green);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.media-grid {
+    --bs-gutter-y: 1.75rem;
+}
+
+.media-card {
+    height: 100%;
+}
+
+.media-card-link {
+    display: block;
+    height: 100%;
+    color: inherit;
+    text-decoration: none;
+}
+
+.media-poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid var(--pf-border);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #262626, #151515);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.media-poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease, filter 0.45s ease;
+}
+
+.media-poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, transparent 48%, rgba(0, 0, 0, 0.75) 100%);
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+.media-poster-placeholder {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    color: rgba(var(--pf-green-rgb), 0.5);
+    font-size: 2rem;
+}
+
+.media-type,
+.media-year {
+    position: absolute;
+    top: 0.6rem;
+    z-index: 3;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.72);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.media-type {
+    left: 0.6rem;
+    color: #ffffff;
+}
+
+.media-year {
+    right: 0.6rem;
+    color: var(--pf-green);
+}
+
+.media-play {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.media-play i {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding-left: 3px;
+    border-radius: 50%;
+    background: var(--pf-green);
+    color: #0b1205;
+    font-size: 1.05rem;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.media-info {
+    padding: 0.8rem 0.2rem 0;
+}
+
+.media-title {
+    margin: 0;
+    overflow: hidden;
+    color: var(--pf-text);
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.media-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.5rem;
+    margin-top: 0.35rem;
+    color: var(--pf-muted);
+    font-size: 0.78rem;
+}
+
+.media-meta span {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.media-meta span + span::before {
+    content: "";
+    width: 3px;
+    height: 3px;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+}
+
+@media (hover: hover) {
+    .media-card-link:hover .media-poster {
+        transform: translateY(-5px);
+        border-color: rgba(var(--pf-green-rgb), 0.5);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(var(--pf-green-rgb), 0.15);
+    }
+
+    .media-card-link:hover .media-poster img {
+        transform: scale(1.05);
+        filter: brightness(0.78);
+    }
+
+    .media-card-link:hover .media-play {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .media-card-link:hover .media-title {
+        color: var(--pf-green);
+    }
+}
+
+.media-card-link:focus-visible {
+    outline: none;
+}
+
+.media-card-link:focus-visible .media-poster {
+    outline: 2px solid var(--pf-green);
+    outline-offset: 4px;
+}
+
+.section-empty {
+    padding: 4rem 1.5rem;
+    border: 1px dashed var(--pf-border);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--pf-muted);
+    text-align: center;
+}
+
+.section-empty i {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--pf-green);
+    font-size: 2rem;
+}
+
+.section-empty h2 {
+    margin-bottom: 0.5rem;
+    color: var(--pf-text);
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.section-empty p {
+    margin: 0;
+}
+
+.section-pagination {
+    margin-top: 2.75rem;
+}
+
+.section-pagination .pagination {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0;
+}
+
+.section-pagination .page-link {
+    min-width: 2.6rem;
+    padding: 0.55rem 0.8rem;
+    border: 1px solid var(--pf-border);
+    border-radius: 10px !important;
+    background: var(--pf-surface);
+    color: var(--pf-text);
+    font-weight: 700;
+    text-align: center;
+    box-shadow: none;
+}
+
+.section-pagination .page-link:hover {
+    border-color: rgba(var(--pf-green-rgb), 0.45);
+    background: var(--pf-surface-2);
+    color: var(--pf-green);
+}
+
+.section-pagination .page-item.active .page-link {
+    border-color: var(--pf-green);
+    background: var(--pf-green);
+    color: #0b1205;
+}
+
+.section-pagination .page-item.disabled .page-link {
+    background: transparent;
+    color: var(--pf-muted);
+    opacity: 0.5;
+}
+
+/* ==========================================================================
    BOTONES Y ENLACES
    ========================================================================== */
 
@@ -478,10 +794,6 @@ a {
     margin: 10px 0;
 }
 
-.formulario-registro {
-    padding-bottom: 50px;
-}
-
 .my-login {
     position: relative;
     width: min(92%, 420px);
@@ -504,13 +816,8 @@ a {
     font-size: 1.8rem;
 }
 
-.btn-pago {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    position: relative;
-    margin-top: 1.5rem;
+.my-registro {
+    margin: 7rem auto 3rem;
 }
 
 /* ==========================================================================
@@ -538,91 +845,6 @@ a {
     color: #d6ecff;
     background-color: rgba(16, 58, 92, 0.45);
     border-color: rgba(80, 170, 255, 0.35);
-}
-
-/* ==========================================================================
-   PRECIOS / SUSCRIPCIÓN
-   ========================================================================== */
-
-.my-pricing {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin: 0 auto;
-}
-
-.columns {
-    width: 25%;
-    min-width: 180px;
-    padding: 8px;
-}
-
-.price {
-    margin: 0;
-    padding: 0;
-    background-color: var(--pf-surface);
-    border: 1px solid var(--pf-border);
-    border-radius: 16px;
-    list-style-type: none;
-    overflow: hidden;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.price:hover {
-    transform: translateY(-4px);
-    border-color: rgba(var(--pf-green-rgb), 0.4);
-    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
-}
-
-.price .header {
-    padding: 1rem;
-    background: linear-gradient(135deg, #232323, #111111);
-    border-bottom: 1px solid var(--pf-border);
-    color: #ffffff;
-    font-size: 1.1rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.price li {
-    padding: 1.1rem 0.8rem;
-    border-bottom: 1px solid var(--pf-border);
-    color: var(--pf-text);
-    text-align: center;
-}
-
-.price li:last-child {
-    border-bottom: 0;
-}
-
-.price .grey {
-    background-color: rgba(255, 255, 255, 0.04);
-    color: var(--pf-text);
-    font-size: 1.05rem;
-    font-weight: 700;
-}
-
-.seleccionado {
-    border-color: var(--pf-green);
-    box-shadow: 0 0 0 2px rgba(var(--pf-green-rgb), 0.8), 0 14px 32px rgba(var(--pf-green-rgb), 0.22);
-}
-
-.seleccionado:hover {
-    box-shadow: 0 0 0 2px rgba(var(--pf-green-rgb), 0.9), 0 18px 38px rgba(var(--pf-green-rgb), 0.28);
-}
-
-.my-pago {
-    margin: 7rem auto 3rem;
-    padding: 2rem;
-    background-color: var(--pf-surface);
-    border: 1px solid var(--pf-border);
-    border-radius: 20px;
-    box-shadow: var(--pf-shadow);
-    color: var(--pf-text);
 }
 
 /* ==========================================================================
@@ -1130,9 +1352,33 @@ i {
         font-size: 0.95rem;
     }
 
-    .my-pago {
+    .my-registro {
         margin-top: 5rem;
-        padding: 1.25rem;
+    }
+
+    .section-page {
+        padding: 6rem 0 3rem;
+    }
+
+    .section-hero {
+        margin-bottom: 2rem;
+        padding-left: 1rem;
+    }
+
+    .section-hero::before {
+        left: -3rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+    }
+
+    .section-description {
+        font-size: 0.95rem;
+    }
+
+    .media-info {
+        padding-top: 0.65rem;
     }
 
     #player,
@@ -1148,11 +1394,6 @@ i {
         position: static;
         display: inline-block;
         margin-bottom: 1rem;
-    }
-
-    .columns {
-        width: 100%;
-        min-width: 0;
     }
 
     .my-form-item {

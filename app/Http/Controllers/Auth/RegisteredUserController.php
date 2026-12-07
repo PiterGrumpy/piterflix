@@ -2,17 +2,15 @@
 
 namespace App\Http\Controllers\Auth;
 
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Models\Cuenta;
 use App\Models\Usuario;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
-use App\Http\Requests\PagoRequest;
+use App\Http\Requests\RegistroRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
@@ -22,7 +20,7 @@ class RegisteredUserController extends Controller
      */
     public function create(): View
     {
-        return view('auth.register');
+        return view('auth.registro');
     }
 
     /**
@@ -30,29 +28,20 @@ class RegisteredUserController extends Controller
      *
      * @throws \Illuminate\Validation\ValidationException
      */
-    public function store(PagoRequest $request): RedirectResponse
+    public function store(RegistroRequest $request): RedirectResponse
     {
-        if($request->paymentMethod === "paypal") {
-            $request->datos_de_pago = "paypal";
-        } else{
-            $request->datos_de_pago = $request->cc_number;
-        }
-        $anoNacimiento = explode("-", $request->anoNacimiento)[0];
         $cuenta = Cuenta::create([
-            'plan' => $request->plan,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'estado' => true,
-            'datos_de_pago' => $request->datos_de_pago,
-
         ]);
-        
-        $usuario_inicial = Usuario::create([
+
+        Usuario::create([
             'nombre' => $request->nombre,
             'id_cuenta' => $cuenta->id,
             'isAdmin' => false,
-            'anoNacimiento' => $anoNacimiento,
-            'avatar' => $request->avatar
+            'anoNacimiento' => null,
+            'avatar' => 'https://via.placeholder.com/200x200.png/004499?text=cats+earum'
         ]);
 
         event(new Registered($cuenta));

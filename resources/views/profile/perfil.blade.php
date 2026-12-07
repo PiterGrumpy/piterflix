@@ -11,7 +11,7 @@
         <h1 class="titulo">{{ $usuario->nombre }}</h1>
         <div class="avatar-container">
             <img src="{{ $usuario->avatar }}" id="avatarUsuario" class="rounded-circle avatar" width="200" height="200">
-            <p class="nombre-avatar">Año de nacimiento: {{ $usuario->anoNacimiento }}</p>
+            <p class="nombre-avatar">Año de nacimiento: {{ $usuario->anoNacimiento ?? 'Sin indicar' }}</p>
             <button class="avatar-button btn btn-success" id="boton-editar" onclick="editarPerfil()">Editar Perfil</button>
         </div>
             <div class="avatar-container">

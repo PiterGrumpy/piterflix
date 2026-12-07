@@ -4,10 +4,7 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
-use App\Http\Requests\RegistroRequest;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Redirect;
-use Illuminate\View\View;
 use App\Models\Usuario;
 
 
@@ -95,34 +92,6 @@ class UsuarioController extends Controller{
         } else {
             // Error en la inserción, regresar a la página anterior con un mensaje de error
             return back()->withInput()->with('error', 'Ha ocurrido un error al crear el usuario.');
-        }
-    }
-
-    /* 
-    *  Función que crea el primer usuario de una nueva cuenta y se lo pasa a la vista
-    *  que confirmará el pago.
-    */
-    public function crearCuentaSinConfirmar(RegistroRequest $request){
-      $nuevo_usuario = [
-        "nombre" => $request->user_name,
-        "anoNacimiento" => $request->user_birth,
-        "avatar" => "https://via.placeholder.com/200x200.png/004499?text=cats+earum"
-      ];
-      $datos_cuenta = [
-        "password" => $request->password,
-        "email" => $request->email,
-        "plan" => $request->plan,
-      ];
-      $request->session()->put('nuevo_usuario', $nuevo_usuario);
-      $request->session()->put('datos_cuenta', $datos_cuenta);
-      return view('auth.pago');
-    }
-
-    public function comprobarUsuarioEnSesion() {
-        if(session('nuevo_usuario') && session('datos_cuenta')){
-            return view('auth.pago');
-        } else {
-            return redirect('/registro');
         }
     }
 }

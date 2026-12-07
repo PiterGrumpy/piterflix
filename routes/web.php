@@ -50,8 +50,6 @@ Route::middleware(['web', 'current_user_check'])->group(function () {
     Route::get('/registro', function () {
         return view('auth.registro');
     });
-    Route::post('/pago', [UsuarioController::class, 'crearCuentaSinConfirmar'])->name('pago');
-    Route::get('/pago', [UsuarioController::class, 'comprobarUsuarioEnSesion'])->name('pagoFallido');
     Route::post('/cuenta/confirmacion', [RegisteredUserController::class, 'store'])->name('confirmacionCuenta');    
 
     Route::middleware(['auth', 'verified'])->group(function () {

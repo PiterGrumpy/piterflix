@@ -106,18 +106,15 @@ Si hemos accedido con la cuenta de administrador y como usuario administrador, e
 
 En la vista de suscripción veremos un formulario que validará:
  * Que la contraseña sea de un formato correcto (tiene que tener letras y números)  
- * Que el usuario con el que se inicia la cuenta sea mayor de edad  
  * Que el email que se intenta registrar no esté en uso  
  * Que estén todos los campos rellenados
 
- El formulario también nos hará elegir entre un plan básico y otro prémium.
+ El formulario solo pide nombre de usuario, correo electrónico y contraseña. No hay elección de plan ni datos de pago.
 
- Acto seguido nos llevará a otro formulario que nos pedirá los datos de pago. Estos pueden ser con una tarjeta de crédito, con paypal o con un cupón de suscripción. En la base de datos se registrará en numero de cuenta si ese ha sido el método de pago elegido.
-
- Con los datos recogidos en estos dos formularios se creará:
+ Con esos datos se creará:
 
  * La cuenta
- * El primer usuario de la cuenta con el nombre de usuario elegido y la fecha de nacimiento. El usuario deberá cambiar su avatar en su perfil.
+ * El primer usuario de la cuenta con el nombre de usuario elegido. El usuario deberá cambiar su avatar y su fecha de nacimiento en su perfil.
 
 ## ¿Qué muestran las vistas?
 
@@ -145,11 +142,6 @@ En la vista de suscripción veremos un formulario que validará:
 - **Registro**  
 
     <image src="./documentacion/registroNetflixClon.drawio.png" width="75%" height="75%">
-<br/><br/><br/>
-
-- **Pago**  
-
-    <image src="./documentacion/pagoNetflixClon.drawio.png" width="75%" height="75%">
 <br/><br/><br/>
 
 - **Login**  

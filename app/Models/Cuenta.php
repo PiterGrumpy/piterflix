@@ -16,9 +16,7 @@ class Cuenta extends Model implements Authenticatable
 
     protected $fillable = [
         'email',
-        'plan',
         'estado',
-        'datos_de_pago',
         'password',
     ];
 

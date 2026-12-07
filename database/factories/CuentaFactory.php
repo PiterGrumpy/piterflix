@@ -14,9 +14,7 @@ class CuentaFactory extends Factory
     {
         return [
             'email' => $this->faker->unique()->safeEmail,
-            'plan' => $this->faker->randomElement(['basico', 'premium', 'vip']),
             'estado' => $this->faker->boolean(),
-            'datos_de_pago' => $this->faker->creditCardNumber,
             'password' => Hash::make('password'),
             'remember_token' => null,
         ];

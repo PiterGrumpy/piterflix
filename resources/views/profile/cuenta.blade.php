@@ -16,9 +16,7 @@
 @endif
 <div class="m-auto">
         <h1 class="titulo">{{ $cuenta->email }}</h1>
-        <p class="my-text">Plan: {{ ucfirst($cuenta->plan) }}</p>
         <p class="my-text">Estado: {{ $cuenta->estado ? 'Activo' : 'Inactivo' }}</p>
-        <p class="my-text">Datos de Pago: {{ $cuenta->datos_de_pago }}</p>
         <hr class="my-text">
     <h2 class="subtitulo my-text">Usuarios de la cuenta</h2>
     <table class="table my-text">
@@ -33,7 +31,7 @@
             @foreach($usuarios as $usuario)
             <tr>
                 <td class="my-text">{{ $usuario->nombre }}</td>
-                <td class="my-text">{{ $usuario->anoNacimiento }}</td>
+                <td class="my-text">{{ $usuario->anoNacimiento ?? 'Sin indicar' }}</td>
                 <td>
                     <a href="{{ route('perfil', ['usuario' => $usuario->id, 'isAdmin' => session()->get('isAdmin')]) }}" class="btn btn-success">Ver perfil</a>
                     <a href="{{ route('eliminarUsuario', ['usuario' => $usuario->id]) }}" 

@@ -8,9 +8,7 @@
                 <tr>
                     <th>ID</th>
                     <th>Email</th>
-                    <th>Plan</th>
                     <th>Estado</th>
-                    <th>Datos de pago</th>
                     <th></th>
                 </tr>
             </thead>
@@ -19,7 +17,6 @@
                     <tr>
                         <td>{{ $cuenta->id }}</td>
                         <td>{{ $cuenta->email }}</td>
-                        <td>{{ $cuenta->plan }}</td>
                         <td>
                             @php 
                                 $estado = "";
@@ -35,7 +32,6 @@
                             @endif
                             {{ $estado }}
                         </td>
-                        <td>{{ $cuenta->datos_de_pago }}</td>
                         <td>
                             <a href="{{ route('cuentas-edit', ['id' => $cuenta->id]) }}" class="btn btn-primary">Editar</a>
                         </td>

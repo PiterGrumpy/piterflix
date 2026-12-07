@@ -18,7 +18,7 @@ return new class extends Migration
             $table->foreignId('id_cuenta')->nullable(false);
             $table->string('nombre')->nullable(false);
             $table->boolean('isAdmin')->default(false)->on(false, 'user')->on(true, 'admin');
-            $table->integer('anoNacimiento')->nullable(false);
+            $table->integer('anoNacimiento')->nullable();
             $table->string('avatar');
             $table->timestamps();
 
