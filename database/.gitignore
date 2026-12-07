@@ -1,1 +1,3 @@
+# Copia de solo lectura de la base de datos para la demo (se versiona).
 *.sqlite*
+!demo.sqlite

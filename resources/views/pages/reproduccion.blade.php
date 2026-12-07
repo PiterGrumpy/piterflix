@@ -66,7 +66,7 @@
               @if (Auth::check() && $media->tipo == "pelicula")
                 <iframe class="bd-placeholder-img card-img-top iframe" id="iframe-video" src="{{ $url }}" allowfullscreen></iframe>
               @else
-                <img class="bd-placeholder-img card-img-top" src="{{ $media->imagen }}" role="img" preserveAspectRatio="xMidYMid slice" focusable="false"></img>
+                <img loading="lazy" decoding="async" class="bd-placeholder-img card-img-top" src="{{ $media->imagen }}" role="img" preserveAspectRatio="xMidYMid slice" focusable="false"></img>
               @endif
               </div>
           @endif      

@@ -15,7 +15,9 @@ return [
     |
     */
 
-    'default' => env('CACHE_DRIVER', 'file'),
+    // En Vercel el disco es efímero y no se comparte entre instancias.
+    // "file" no sirve para rate limiting ni caché compartida.
+    'default' => env('CACHE_DRIVER', 'database'),
 
     /*
     |--------------------------------------------------------------------------

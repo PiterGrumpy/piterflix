@@ -12,7 +12,9 @@ class TrustProxies extends Middleware
      *
      * @var array<int, string>|string|null
      */
-    protected $proxies;
+    // Vercel termina TLS y reenvía la petición al contenedor.
+    // Confiamos en el proxy para que isSecure(), la IP y el host sean correctos.
+    protected $proxies = '*';
 
     /**
      * The headers that should be used to detect proxies.

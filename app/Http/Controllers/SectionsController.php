@@ -55,10 +55,10 @@ class SectionsController extends Controller {
            })->whereNotIn('id', $favoritas->pluck('id'))->whereNotIn('id', $descargadas->pluck('id'))->orderBy('created_at', 'desc')->take(10)->get();
            
        } else {
-            $medias = DB::table('medias')->inRandomOrder()->take(10)->get();
+            $medias = Media::inRandomOrder()->take(10)->get();
        }
        if(count($medias) == 0){
-            $medias = DB::table('medias')->inRandomOrder()->take(10)->get();
+            $medias = Media::inRandomOrder()->take(10)->get();
        }
         return view('pages.sections', ['section' => 'recomendados', 'medias' => $medias]);
     }

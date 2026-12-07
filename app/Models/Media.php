@@ -35,6 +35,35 @@ class Media extends Model
         'video',
     ];
 
+    /**
+     * Normaliza las URLs de imágenes de TMDB al CDN correcto y a un tamaño
+     * razonable para la vista. Los seeders guardaron las URLs con el tamaño
+     * "original" (varios MB por imagen) y con el dominio www.themoviedb.org,
+     * que responde con un redirect 301 en cada petición.
+     */
+    public function getImagenAttribute($value)
+    {
+        return $this->optimizarImagenTmdb($value, 'w1280');
+    }
+
+    public function getPosterAttribute($value)
+    {
+        return $this->optimizarImagenTmdb($value, 'w342');
+    }
+
+    private function optimizarImagenTmdb($url, $tamano)
+    {
+        if (empty($url)) {
+            return $url;
+        }
+
+        return preg_replace(
+            '#^https?://(?:www\.)?(?:image\.)?(?:themoviedb|tmdb)\.org/t/p/[^/]+/#',
+            'https://image.tmdb.org/t/p/' . $tamano . '/',
+            $url
+        ) ?? $url;
+    }
+
     // Scope para obtener las películas
     public function scopePeliculas($query){
         return $query->where('tipo', 'LIKE', '%pelicula%');

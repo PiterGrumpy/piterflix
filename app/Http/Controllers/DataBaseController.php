@@ -27,7 +27,9 @@ class DataBaseController extends Controller
     {
         self::$my_key = config("constants.API_KEY");
         self::$api_url = config("constants.API_URL");
-        self::$api_img = "http://image.tmdb.org/t/p/original";
+        // Guardamos las imágenes en un tamaño razonable; el modelo Media las
+        // reduce aún más para los pósters (w342) al mostrarlas.
+        self::$api_img = "https://image.tmdb.org/t/p/w1280";
         $datos_generos = $this->cargarGeneros();
     }
     

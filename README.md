@@ -49,6 +49,32 @@ Servicios:
 
 Para desarrollo con recarga en caliente: `docker compose exec laravel.test npm run dev`.
 
+> **Aviso:** no dejes un archivo `.env.local` en la raíz del proyecto. Cuando `APP_ENV` está definido en el entorno del proceso (por ejemplo bajo `artisan serve`), Laravel carga `.env.local` en lugar de `.env`, y la app falla con `MissingAppKeyException` o sin conexión a la base de datos. El CLI de Vercel puede crearlo; bórralo si aparece.
+
+## Despliegue en Vercel (contenedor)
+
+La demo en producción no usa TiDB: lleva una copia de la base de datos en un archivo SQLite dentro del contenedor. Así se evita la latencia de red (cada consulta a TiDB Cloud tardaba ~66 ms y las páginas hacen decenas de consultas).
+
+- El archivo se genera desde la base de datos local (MySQL de Sail):
+
+  ```bash
+  docker compose exec -T laravel.test php database/build_demo_sqlite.php mysql
+  ```
+
+  Crea `database/demo.sqlite` con el esquema de las migraciones y todas las filas.
+
+- `database/demo.sqlite` sí se versiona (es la única excepción de `database/.gitignore`). Si despliegas desde Git, recuerda commitear el archivo: la imagen lo necesita en el build. Con `vercel --prod` desde local se sube igualmente.
+- `docker/entrypoint.sh` copia ese archivo a `/tmp/demo.sqlite` al arrancar cada instancia, para poder escribir (registros, caché).
+- `Dockerfile.vercel` fija `DB_CONNECTION=sqlite`, `DB_DATABASE=/tmp/demo.sqlite`, `SESSION_DRIVER=cookie`, `CACHE_DRIVER=database` y `SESSION_SECURE_COOKIE=true`.
+
+Consecuencias para una muestra:
+
+- Las cuentas que se registren en producción viven solo en esa instancia; si Vercel la recicla, se pierden. Las cuentas de los seeders siempre están.
+- Las sesiones van en cookie, así que el login funciona aunque haya varias instancias.
+- Las variables `TiDB_*` de Vercel ya no se usan.
+
+Si quieres volver a TiDB: `DB_CONNECTION=tidb`, `SESSION_DRIVER=database`, `CACHE_DRIVER=database`, ejecuta `php artisan migrate --force` contra TiDB y quita el `DB_CONNECTION`/`DB_DATABASE` del `Dockerfile.vercel`.
+
 <br/>
 
 ## Cuentas y datos de ejemplo

@@ -66,7 +66,7 @@
         @endphp
           <div class="col-md-3 my-card">
                 <div class="card mb-4 shadow-sm h-100">
-                  <img class="bd-placeholder-img card-img-top" src="{{ $current_media->poster }}" width="50%" role="img" preserveAspectRatio="xMidYMid slice" focusable="false"></img>
+                  <img loading="lazy" decoding="async" class="bd-placeholder-img card-img-top" src="{{ $current_media->poster }}" width="50%" role="img" preserveAspectRatio="xMidYMid slice" focusable="false"></img>
 
                   <div class="card-body my-card">
                     <p class="card-text text-truncate">{{ $current_media->titulo }}</p>

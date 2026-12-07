@@ -38,7 +38,7 @@
       @foreach ($medias as $media)
       <div class="{{$colums}} my-card">
         <div class="card mb-1 shadow-sm h-100">
-          <img class="bd-placeholder-img card-img-top" src="{{ in_array($section, $principal_section) ? $media->poster : $media->imagen }}" role="img" preserveAspectRatio="xMidYMid slice" focusable="false"></img>
+          <img loading="lazy" decoding="async" class="bd-placeholder-img card-img-top" src="{{ in_array($section, $principal_section) ? $media->poster : $media->imagen }}" role="img" preserveAspectRatio="xMidYMid slice" focusable="false"></img>
 
           <div class="card-body my-card">
             <p class="card-text text-truncate">{{ $media->titulo }}</p>

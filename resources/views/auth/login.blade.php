@@ -21,7 +21,7 @@
             </div>
 
             <div class="checkbox mb-3 my-text">
-                <label><input class="my-text" type="checkbox" value="rememberme"> Recuérdame</label>
+                <label><input class="my-text" type="checkbox" name="remember" value="1"> Recuérdame</label>
             </div>
             <button class="w-100 btn btn-success" type="submit">Log in</button>
             <p class="mt-5 mb-3 my-text">&copy; 2017–2022</p>

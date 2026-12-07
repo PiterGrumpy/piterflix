@@ -3,6 +3,7 @@
 /public/hot
 /storage/*.key
 /vendor
+/cert
 
 
 .phpunit.result.cache
@@ -39,3 +40,4 @@ GEMINI.md
 
 # Copia anidada del proyecto
 /piterflix-main/
+.vercel

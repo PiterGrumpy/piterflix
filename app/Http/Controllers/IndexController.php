@@ -18,8 +18,7 @@ class IndexController extends Controller
 {
     
     public function cargarMediasCarrusel() { 
-        $medias = DB::table('medias')
-            ->orderBy('anoEstreno', 'desc')
+        $medias = Media::orderBy('anoEstreno', 'desc')
             ->limit(3)
             ->get();
         

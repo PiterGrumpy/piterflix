@@ -17,7 +17,7 @@
             @foreach($busqueda as $current)
                         <div class="col-md-3 my-card">
                             <div class="card mb-2 shadow-sm h-100">
-                                <img class="bd-placeholder-img card-img-top" src="{{ $current->poster }}" role="img" preserveAspectRatio="xMidYMid slice" focusable="false"></img>
+                                <img loading="lazy" decoding="async" class="bd-placeholder-img card-img-top" src="{{ $current->poster }}" role="img" preserveAspectRatio="xMidYMid slice" focusable="false"></img>
 
                                 <div class="card-body my-card">
                                     <p class="card-text text-truncate">{{ $current->titulo }}</p>

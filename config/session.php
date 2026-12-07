@@ -18,7 +18,9 @@ return [
     |
     */
 
-    'driver' => env('SESSION_DRIVER', 'file'),
+    // En Vercel el disco es efímero y no se comparte entre instancias.
+    // "file" pierde la sesión entre peticiones; usa la base de datos o Redis.
+    'driver' => env('SESSION_DRIVER', 'database'),
 
     /*
     |--------------------------------------------------------------------------
